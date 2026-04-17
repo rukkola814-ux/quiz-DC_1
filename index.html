@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Квиз для родителей: тип мышления ребёнка — логик, творец или коммуникатор."
+    />
+    <title>Сильные стороны ребёнка — квиз</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <main class="quiz" id="quiz-root">
+      <header class="quiz__header">
+        <h1 class="quiz__title" id="page-title">Сильные стороны ребёнка</h1>
+        <p class="quiz__subtitle" id="page-subtitle">
+          Небольшой опрос для родителей детей 5–14 лет: какой тип мышления ближе
+          вашему ребёнку?
+        </p>
+      </header>
+
+      <section
+        class="screen"
+        id="screen-intro"
+        aria-labelledby="page-title"
+      >
+        <div class="card">
+          <p class="result__description" style="margin-bottom: 0">
+            Ответьте на 5 вопросов — и вы узнаете, какие сильные стороны уже 
+            проявляются у вашего ребёнка. Это лишь ориентир, который поможет лучше понять
+            его особенности.
+          </p>
+          <div class="intro-actions">
+            <button type="button" class="btn btn--primary" id="btn-start">
+              Начать
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="screen"
+        id="screen-question"
+        hidden
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div class="card">
+          <div class="progress" aria-hidden="true">
+            <span>Вопрос</span>
+            <div class="progress__bar">
+              <div class="progress__fill" id="progress-fill"></div>
+            </div>
+            <span
+              ><span id="progress-current">1</span>/<span id="progress-total"
+                >5</span
+              ></span
+            >
+          </div>
+          <h2 class="question__text" id="question-text"></h2>
+          <div class="options" id="question-options" role="group"></div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-result" hidden>
+        <div class="card result">
+          <p class="result__badge">Результат</p>
+          <h2 class="result__title" id="result-title"></h2>
+          <p class="result__description" id="result-description"></p>
+          <p class="result__cta" id="result-cta"></p>
+          <a class="btn btn--primary cta-link" id="cta-button" href="#"
+            >Записаться на диагностику</a
+          >
+          <button type="button" class="btn btn--ghost" id="btn-retry">
+            Пройти ещё раз
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="data/quiz-content.js"></script>
+    <script>
+      (function () {
+        var c = window.QUIZ_CONTENT;
+        if (c) {
+          var t = document.getElementById("page-title");
+          var s = document.getElementById("page-subtitle");
+          if (t) t.textContent = c.title;
+          if (s) s.textContent = c.subtitle;
+        }
+      })();
+    </script>
+    <script src="js/quiz.js"></script>
+  </body>
+</html>
